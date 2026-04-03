@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | GuardSpam</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <div class="logo">
+      <img src="logo.png" alt="GS Logo" class="logo-img">
+      GuardSpam
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="detector.html">Detector</a>
+      <a href="solutions.html">Solutions</a>
+      <a href="signin.html">Sign In</a>
+      <a href="signup.html" class="btn-sm active">Sign Up</a>
+    </div>
+  </nav>
+
+  <main class="centered-main">
+    <div class="glass-container">
+      <h2>Create an Account</h2>
+      <form onsubmit="event.preventDefault(); window.location.href='detector.html';">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" required placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" required placeholder="name@example.com">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn">Create Account</button>
+      </form>
+      <p class="text-center mt-4 text-sm text-muted">
+        Already have an account? <a href="signin.html" class="link">Sign In</a>
+      </p>
+    </div>
+  </main>
+
+  <div class="ai-assistant">
+    <div class="cucu-message">Let's create your secure account!</div>
+    <img src="cucu_avatar.png" alt="Cucu AI Assistant" class="cucu-avatar">
+  </div>
+</body>
+</html>

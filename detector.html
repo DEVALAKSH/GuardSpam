@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spam Detector | GuardSpam</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <div class="logo">
+      <img src="logo.png" alt="GS Logo" class="logo-img">
+      GuardSpam
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="detector.html" class="active">Detector</a>
+      <a href="solutions.html">Solutions</a>
+      <a href="signin.html">Sign In</a>
+      <a href="signup.html" class="btn-sm">Sign Up</a>
+    </div>
+  </nav>
+
+  <main class="centered-main">
+    <div class="glass-container large">
+      <h2>Scam Email Checker</h2>
+      <p class="text-center text-muted" style="margin-bottom: 2rem;">Paste the contents of your suspicious email below to analyze it for common phishing and scam indicators.</p>
+      
+      <div class="form-group">
+        <textarea id="emailContent" placeholder="Paste your email content here..."></textarea>
+      </div>
+      <button class="btn" onclick="checkScam()">Analyze Email</button>
+      
+      <div id="result" class="result-box">Awaiting email content...</div>
+    </div>
+  </main>
+
+  <script>
+    function checkScam() {
+      const email = document.getElementById('emailContent').value.toLowerCase();
+      const resultDiv = document.getElementById('result');
+
+      if (!email.trim()) {
+        resultDiv.innerHTML = "Please paste some content first.";
+        resultDiv.style.color = "#94a3b8";
+        return;
+      }
+
+      resultDiv.style.color = ""; // reset
+
+      // Expanded keyword list for improved security
+      const scamKeywords = [
+        // Original basic checks
+        "urgent", "password", "verify", "click here", "account locked",
+        "lottery", "prize", "winner", "credit card", "dear customer",
+        "suspended", "act now", "bank details",
+        
+        // Expanded Financial/Billing
+        "payment overdue", "invoice", "wire transfer", "direct deposit",
+        "remittance advice", "billing discrepancy", "refund processed",
+        "tax refund", "transaction declined", "insufficient funds",
+        "payroll update", "statement ready",
+        
+        // Expanded Security/Authentication
+        "action required", "verify your account", "suspicious activity",
+        "unauthorized login", "password reset", "account lockout",
+        "security alert", "identify verification", "identity verification",
+        "mfa update", "two-factor authentication", "session expired",
+        "review login", "update profile",
+        
+        // Expanded Shipping/Delivery
+        "missed delivery", "package on hold", "unpaid customs fee",
+        "track shipment", "label printed", "incorrect address",
+        "pending parcel", "delivery scheduled", "shipment confirmation",
+        
+        // Expanded Corporate/Internal
+        "quick request", "internal audit", "mandatory training",
+        "employee handbook", "shared document", "onedrive", "dropbox",
+        "regarding our meeting", "it support", "system maintenance",
+        "compliance review", "job offer",
+        
+        // Expanded Legal/Official
+        "court summons", "parking fine", "social security notice",
+        "lawsuit", "eligible for grant", "official notice"
+      ];
+
+      let isScam = scamKeywords.some(keyword => email.includes(keyword));
+
+      if (isScam) {
+        resultDiv.innerHTML = "⚠️ This email might be a <span class='scam'>SCAM</span>. Be cautious!";
+      } else {
+        resultDiv.innerHTML = "✅ This email looks <span class='safe'>SAFE</span> (based on simple checks).";
+      }
+    }
+  </script>
+
+  <div class="ai-assistant">
+    <div class="cucu-message">Monitoring for scams... Let's analyze!</div>
+    <img src="cucu_avatar.png" alt="Cucu AI Assistant" class="cucu-avatar">
+  </div>
+</body>
+</html>
